@@ -15,5 +15,11 @@ int main(){
 
 long long fibonacci(int x){
     if(x <= 1) return x;
-    return fibonacci(x-1) + fibonacci(x-2);
+    long long prev = 0, curr = 1;
+    for(int i = 2; i <= x; i++){
+        long long next = prev + curr;
+        prev = curr;
+        curr = next;
+    }
+    return curr;
 }
